@@ -10,9 +10,16 @@ First i used the command "pwd" to check what directory I was in, seeing that I w
 I thought this was similar to the last one where you simply "cat" the file in the home directory, however the file name was a dashed line. After googling commands for "dashed filename" I learned adding a < to represet stdin will work. "cat < -" 
 
 ## Level 3 
-This level teaches you how to handle spaces in Linux filenames, there are 3 ways:
+This level teaches you how to handle spaces in Linux filenames, there are 4 ways:
 - quotes 'cat "my document.txt"'
 - backslashes cat my\ document.txt
 - tab completion (start typing filename and press Tab) cat my (tab) 
+- using the relative path (what worked for this level because of the dashes)
+
+**"cat ./--spaces \ in\ this\ filename--" (using relative path and backslashes)**
+
+## Level 4
+The password is stored in a file called "inhere". When you list the directories using "ls" nothing shows however, the inhere file is a hidden file. To see hidden files in Linux use the flag "-a" which shows all directories including the hidden ones. 
+I personally use "ls -la" which is a long listing and shows hidden files. 
 
 
