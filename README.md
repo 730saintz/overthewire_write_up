@@ -32,7 +32,8 @@ However that did not let me cat the contents of the file. I knew the find comman
   | xargs -0 -r head -n 200
 
 ## Level 6
-
+Similar to the last level I used the find command and specified what I needed:
+- find . -type f -size 1033c ! -executable -exec file {} + | grep ASCII
 
 
 
