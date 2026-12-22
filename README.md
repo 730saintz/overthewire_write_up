@@ -32,8 +32,26 @@ However that did not let me cat the contents of the file. I knew the find comman
   | xargs -0 -r head -n 200
 
 ## Level 6
-Similar to the last level I used the find command and specified what I needed:
-- find . -type f -size 1033c ! -executable -exec file {} + | grep ASCII
+Similar to the last level I used the find command and specified what I needed, this required me to do more research on the find command, understand flags and know how to specify the type of file I am looking for. I know I am looking for a file in the inhere directory so I first used "find /home/bandit5/inhere -type f". The level specifies it is a non-executable, I opened the man page for the find command and saw "-executable" is a flag I can use, I used the "!" operator to denote "not" executable. Another specification was the size of the file is 1033 bytes, using the "-size 1033c" flag, I found the flag. However I was not able to view the contents of the file, I did not have permission to "cat" the file. I tried using the "-exec cat {}" command which lets you cat the contents to another file, however I do not have permission to create new files. I found an alternative with "xargs cat". 
+- find /home/bandit5/inhere -type f ! -executable -size 1033c -print0 | xargs cat" 
+
+## Level 7 
+I opened the man pages for the find command and looked for any parameters with user and group. I found "-user uname" "-group gname", and the file is stored somewhere on the server so instead of searing the home directory, I used a "/" to denote the root directory of the server
+- find / -type f -size 33c -group bandit6 -user bandit7 2>/dev/null | xargs cat"
+"2>/dev/null" outputs any error messages to the null file in the dev directory which automatically discards any data written to it, the 2 is standard error (stderr) and the ">" operator is for redirecting the output to a specified file.
+
+## Level 8
+this level introduces the "grep" command. The password was next to the word "millionth" so I did a - grep "millionth" data.txt
+
+## Level 9
+
+This level got me familiar with piping, the sort and uniq commands. 
+"sort data.txt | uniq -u"
+
+
+
+
+
 
 
 
