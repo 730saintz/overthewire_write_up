@@ -56,6 +56,11 @@ I opened the man pages for grep and found -a, --text can process a binary file a
 The string in the data.txt file was encoded. After a few google searches I found the "base64 --decode" command can be used on a string to decode the file. 
 - echo {text} | base64 --decode
 
+## Level 12
+This string in the data.txt file was encoded using rot13. I found that the tr command can translate or delete characters and after some research the "tr 'A-Za-z' 'N-ZA-Mn-za-m'" command can decipher a rot13 encoded string. I saved this as an alias as well 
+
+
+## Level 13
 
 
 
