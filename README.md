@@ -48,6 +48,18 @@ this level introduces the "grep" command. The password was next to the word "mil
 This level got me familiar with piping, the sort and uniq commands. 
 "sort data.txt | uniq -u"
 
+## Level 10 
+I opened the man pages for grep and found -a, --text can process a binary file as if it were text
+- grep -a "===" data.txt 
+
+## Level 11
+The string in the data.txt file was encoded. After a few google searches I found the "base64 --decode" command can be used on a string to decode the file. 
+- echo {text} | base64 --decode
+
+
+
+
+
 
 
 
